@@ -1,0 +1,12 @@
+CREATE DATABASE IF NOT EXISTS inventariopro_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE inventariopro_db;
+
+CREATE TABLE IF NOT EXISTS productos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    categoria VARCHAR(50) NOT NULL,
+    cantidad INT NOT NULL DEFAULT 0,
+    precio DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
+    codigo_barras VARCHAR(50) NOT NULL UNIQUE,
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
